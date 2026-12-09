@@ -190,6 +190,20 @@ def foo():
   eq(child.g.notified, "Couldn't find any references to inline")
 end
 
+T["python"]["does not group atomic expressions"] = function()
+  child.cmd "edit tmp.py"
+  validate(
+    [[
+def foo(barcodes):
+    joined = "".join(barcodes)
+    return len(joined)]],
+    { 2, 4 },
+    [[
+def foo(barcodes):
+    return len("".join(barcodes))]]
+  )
+end
+
 T["kotlin"] = MiniTest.new_set {
   hooks = {
     pre_case = function()
